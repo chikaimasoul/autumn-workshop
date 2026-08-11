@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026/8/22台中場|秋夏轉換芳療手作課｜報名表單</title>
+<title>秋夏轉換芳療手作課｜報名表單</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -147,6 +147,40 @@
     font-weight:400;
   }
   .specimen p{margin:0; font-size:14.5px; color:var(--charcoal); opacity:0.9;}
+
+  /* ---------- notice block ---------- */
+  .notice-list{
+    display:flex; flex-direction:column; gap:20px;
+  }
+  .notice-item{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:20px 22px;
+    border-radius:2px;
+  }
+  .notice-item h3{
+    font-family:var(--serif);
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--ink);
+    margin:0 0 8px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .notice-item h3 .n-num{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--clay);
+    border:1px solid var(--clay);
+    padding:1px 6px;
+    border-radius:2px;
+  }
+  .notice-item p, .notice-item ul{
+    margin:0; font-size:14px; color:var(--charcoal); opacity:0.9;
+  }
+  .notice-item ul{
+    padding-left:18px; margin-top:6px;
+  }
+  .notice-item li{margin-bottom:4px;}
 
   /* ---------- pricing ---------- */
   .price-grid{
@@ -334,9 +368,9 @@
   <div class="wrap">
 
     <header class="hero reveal">
-      <div class="eyebrow">CHIKAIMA · 2026.8.22台中手作課</div>
+      <div class="eyebrow">SOULSCENT · 台中手作課</div>
       <h1>秋夏轉換<br>芳療手作課</h1>
-      <p class="lede">從純露、植物油到精油，親手完成一套屬於自己的轉換期保養，不需要任何芳療或手作經驗。</p>
+      <p class="lede">從純露、植物油到精油，親手完成一套屬於自己的轉換期保養。不需要任何芳療或手作經驗。</p>
 
       <div class="ticket">
         <div class="seg">
@@ -345,7 +379,7 @@
         </div>
         <div class="seg">
           <span class="label">Location</span>
-          <span class="val">台中市東區東園路<small>詳細地址報名後提供</small></span>
+          <span class="val">台中市東區<small>詳細地址報名後提供</small></span>
         </div>
       </div>
     </header>
@@ -365,14 +399,64 @@
         <span class="num">02</span>
         <div>
           <h3>馥養植萃面油 <span class="cap">20ml</span></h3>
-          <p>荷荷芭油、海檀木籽油、卡塔菲精油與法蒙菊精油調和，鎖住精華露的水分，完成日常的油水平衡。</p>
+          <p>荷荷芭油、海甘藍籽油、海檀木籽油調和，鎖住精華露的水分，完成日常的油水平衡。</p>
         </div>
       </div>
       <div class="specimen">
         <span class="num">03</span>
         <div>
           <h3>清新植萃體香膏 <span class="cap">15g</span></h3>
-          <p>椰子油、蜂蠟、甜杏仁油打底，茶樹、絲柏、真正薰衣草等精油調香，出門前抹一下，維持一整天的清爽。</p>
+          <p>椰子油、蜂蠟、甜杏仁油打底，茶樹、絲柏、真正薰衣草調香，出門前抹一下，維持一整天的清爽。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 課前須知 / 課程注意事項 -->
+    <section class="divider-top reveal">
+      <div class="eyebrow">Notice</div>
+      <h2 class="section-title">課程注意事項</h2>
+      <p style="margin:-18px 0 24px; font-size:14px; color:var(--charcoal); opacity:0.85;">為了讓每一位參與者都能有舒服、完整的手作體驗，報名前請先閱讀以下說明：</p>
+
+      <div class="notice-list">
+        <div class="notice-item">
+          <h3><span class="n-num">01</span> 開課與名額</h3>
+          <p>本次課程採 <strong>6 人小班制</strong>，讓每位參與者都有足夠的操作與提問時間。<br>課程達 <strong>4 人即成班</strong>；若因未達開課人數，由 <strong>CHIKAIMA</strong> 取消課程，將協助改期或全額退費。</p>
+        </div>
+
+        <div class="notice-item">
+          <h3><span class="n-num">02</span> 報名與保留名額</h3>
+          <p>填寫報名資料後，請於 <strong>2 日內完成匯款</strong>，並提供帳號後 5 碼供核對。<br>完成款項確認後，才算正式保留名額；逾期未完成付款，名額將自動釋出。</p>
+        </div>
+
+        <div class="notice-item">
+          <h3><span class="n-num">03</span> 作品與材料準備</h3>
+          <p>每位學員的材料皆會依報名人數事先準備，課程中將親手完成：姬玉露・純露精華液、馥養植萃面油、清新植萃體香膏。</p>
+          <p style="margin-top:6px; font-size:13.5px; opacity:0.85;">※ 為維持課程品質與實際操作體驗，每人限製作一份完整作品，不開放未報名者陪同參與。</p>
+        </div>
+
+        <div class="notice-item">
+          <h3><span class="n-num">04</span> 取消與退費</h3>
+          <p>因課程使用的原料、瓶器皆會事先備妥，如個人因素無法參加：</p>
+          <ul>
+            <li><strong>7 日前</strong>：全額退費。</li>
+            <li><strong>4–6 日前</strong>：退還 50% 課程費用。</li>
+            <li><strong>課前 3 日內／當日</strong>：不予退費。</li>
+          </ul>
+        </div>
+
+        <div class="notice-item">
+          <h3><span class="n-num">05</span> 名額轉讓</h3>
+          <p>若臨時無法出席，可於課程開始前聯繫，名額可轉讓他人一次。</p>
+        </div>
+
+        <div class="notice-item">
+          <h3><span class="n-num">06</span> 特殊狀況與不可抗力</h3>
+          <p>如遇颱風、天災或其他不可抗力因素而無法開課，將主動聯繫並協助延期；若無法配合延期，可辦理全額退款。</p>
+        </div>
+
+        <div class="notice-item">
+          <h3><span class="n-num">07</span> 使用原料提醒</h3>
+          <p>課程會接觸植物油、純露、精油及其他保養品原料。<br>若有已知的原料過敏、懷孕、哺乳中或其他需要特別留意的使用情況，請於報名備註或私訊主動告知，以便事前確認配方是否適合。</p>
         </div>
       </div>
     </section>
@@ -388,12 +472,12 @@
         </div>
         <div class="price-card recommend">
           <div class="tag">雙人同行 · 每人</div>
-          <div class="amount">NT$2,350</div>
+          <div class="amount">NT$2,400</div>
         </div>
       </div>
 
       <ul class="includes-list">
-        <li>含當日所有手作原料與瓶器</li>
+        <li>當日所有手作原料與瓶器</li>
         <li>課程講義</li>
         <li>姬玉露・馥養植萃面油・清新植萃體香膏 三款成品</li>
       </ul>
@@ -454,7 +538,7 @@
             <label class="radio-card" id="pairCard">
               <input type="radio" name="qty" value="pair">
               <div class="rc-title">雙人同行</div>
-              <div class="rc-sub">NT$2,350／人</div>
+              <div class="rc-sub">NT$2,400／人</div>
             </label>
           </div>
           <div id="partnerField">
@@ -468,7 +552,7 @@
         </div>
 
         <div class="field">
-          <label>備註 <span class="hint">選填</span></label>
+          <label>備註 <span class="hint">選填（如特殊健康／過敏狀況說明）</span></label>
           <textarea id="f_note" placeholder="想對我們說的話"></textarea>
         </div>
 
@@ -484,7 +568,7 @@
   <div class="wrap" style="padding-top:88px;">
     <div class="eyebrow" style="justify-content:center;">Registered</div>
     <p class="confirm-mark">登記已完成 ✦</p>
-    <p class="confirm-sub">謝謝你報名這趟秋夏轉換的香氣旅程，點擊下方按鈕複製報名資料，將自動為你開啟官方 LINE，貼上訊息即可完成最後確認！</p>
+    <p class="confirm-sub">謝謝你報名這趟秋夏轉換的香氣旅程。點擊下方按鈕複製報名資料，將自動為你開啟官方 LINE，貼上訊息即可完成最後確認！</p>
 
     <div class="summary-card" id="summaryCard"></div>
 
@@ -558,7 +642,7 @@
       return;
     }
 
-    const qtyLabel = qty==='solo' ? '單人（NT$2,500）' : `雙人同行（NT$2,350／人）${partner ? ' · 同行者：'+partner : ''}`;
+    const qtyLabel = qty==='solo' ? '單人（NT$2,500）' : `雙人同行（NT$2,400／人）${partner ? ' · 同行者：'+partner : ''}`;
 
     const payload = {
       name: name,
