@@ -297,8 +297,8 @@
   .summary-card .sc-row .v{color:var(--ink); font-weight:600; text-align:right;}
   .copy-data-btn{
     display:block; width:100%; text-align:center;
-    font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase;
-    background:#06C755; color:#FFFFFF; padding:16px; border-radius:2px;
+    font-family:var(--mono); font-size:14px; letter-spacing:.06em;
+    background:#06C755; color:#FFFFFF; padding:16px; border-radius:4px;
     font-weight:600; border:none; cursor:pointer;
     transition:background .15s ease;
   }
@@ -484,11 +484,11 @@
   <div class="wrap" style="padding-top:88px;">
     <div class="eyebrow" style="justify-content:center;">Registered</div>
     <p class="confirm-mark">登記已完成 ✦</p>
-    <p class="confirm-sub">謝謝你報名這趟秋夏轉換的香氣旅程。報名資料已自動複製，請私訊官方 LINE 回報，我們確認匯款後會為你提供社群密碼與加入網址。</p>
+    <p class="confirm-sub">謝謝你報名這趟秋夏轉換的香氣旅程。點擊下方按鈕複製報名資料，將自動為你開啟官方 LINE，貼上訊息即可完成最後確認！</p>
 
     <div class="summary-card" id="summaryCard"></div>
 
-    <button type="button" id="copyDataBtn" class="copy-data-btn">再次複製報名資料</button>
+    <button type="button" id="copyDataBtn" class="copy-data-btn">複製資料並前往官方 LINE</button>
     <button class="back-link" id="backBtn">返回修改資料</button>
 
     <footer>SOULSCENT · Autumn Transition Workshop</footer>
@@ -496,8 +496,11 @@
 </div>
 
 <script>
-  // ★ 請把第二步產生的 Web 應用程式 URL 貼在這裡
-  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw4-YqYCSSHi5Dra09UO4J6iozdVZJeAuDT4K_jWfJTnjYnh_LSrxouVd-ADA4eNKmv/exec';
+  // Google Apps Script 部署網址
+  const GAS_WEB_APP_URL = '你的_GAS_WEB_APP_URL';
+
+  // 官方 LINE 帳號連結
+  const OFFICIAL_LINE_URL = 'https://lin.ee/tHjKmxs';
 
   // reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
@@ -575,14 +578,7 @@ Email：${email || '未填寫'}
 匯款後五碼：${last5}
 備註：${note || '無'}`;
 
-    // 1. 自動複製報名資料
-    try {
-      await navigator.clipboard.writeText(lastSummaryText);
-    } catch (err) {
-      console.log('剪貼簿無法自動寫入');
-    }
-
-    // 2. 背景傳送到 Google 試算表
+    // 傳送資料至 Google 試算表
     fetch(GAS_WEB_APP_URL, {
       method: 'POST',
       mode: 'no-cors',
@@ -590,10 +586,7 @@ Email：${email || '未填寫'}
       body: JSON.stringify(payload)
     }).catch(err => console.error('試算表寫入失敗:', err));
 
-    // 3. 提示視窗
-    alert('報名登記成功！資料已自動複製到剪貼簿，請私訊官方 LINE 貼上回報，我們確認匯款後會提供社群密碼與加入網址。');
-
-    // 4. 切換至確認畫面
+    // 切換至確認畫面
     const rows = [
       ['姓名', name],
       ['聯絡方式', contact],
@@ -612,18 +605,22 @@ Email：${email || '未填寫'}
     window.scrollTo({top:0, behavior:'instant'});
   });
 
+  // 點擊按鈕：複製資料 ➔ 開啟官方 LINE (https://lin.ee/tHjKmxs)
   copyDataBtn.addEventListener('click', async ()=>{
     try{
       await navigator.clipboard.writeText(lastSummaryText);
-      copyDataBtn.textContent = '已再次複製資料！';
+      copyDataBtn.textContent = '已複製資料！正在開啟官方 LINE…';
       copyDataBtn.classList.add('copied');
-      setTimeout(()=>{
-        copyDataBtn.textContent = '再次複製報名資料';
-        copyDataBtn.classList.remove('copied');
-      }, 3000);
     }catch(err){
-      alert('請手動選取畫面上方的資料進行複製');
+      alert('複製失敗，請手動複製畫面上方資料');
     }
+
+    // 0.5 秒後跳轉至官方 LINE
+    setTimeout(()=>{
+      window.open(OFFICIAL_LINE_URL, '_blank', 'noopener');
+      copyDataBtn.textContent = '複製資料並前往官方 LINE';
+      copyDataBtn.classList.remove('copied');
+    }, 500);
   });
 
   document.getElementById('backBtn').addEventListener('click', ()=>{
